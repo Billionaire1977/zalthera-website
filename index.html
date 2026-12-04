@@ -53,9 +53,6 @@
 
   <link rel="stylesheet" href="home.css?v=1.0">
 
-  <script>
-    document.documentElement.classList.add("js");
-  </script>
 </head>
 
 <body class="zal-home">
@@ -83,6 +80,7 @@
       >
         <a href="#system" data-i18n="nav.system">System</a>
         <a href="#products" data-i18n="zh.navProducts">Produkte</a>
+        <a href="#apps">App Store</a>
         <a href="about.html" data-i18n="zh.navAbout">Über uns</a>
         <a href="#contact" data-i18n="global.contact">Kontakt</a>
       </nav>
@@ -132,17 +130,16 @@
           <div class="zh-actions">
             <a
               class="zh-button zh-button--primary"
+              href="#apps"
+            >
+              App Store
+            </a>
+            <a
+              class="zh-button"
               href="#products"
               data-i18n="zh.discover"
             >
               Systeme entdecken
-            </a>
-            <a
-              class="zh-button"
-              href="#contact"
-              data-i18n="global.contact"
-            >
-              Kontakt
             </a>
           </div>
         </div>
@@ -273,6 +270,7 @@
     <section
       class="zh-section"
       id="apps"
+      tabindex="-1"
       aria-labelledby="apps-title"
     >
       <div class="zh-container">
@@ -770,9 +768,11 @@
         }
       });
 
-      window.addEventListener("resize", () => {
-        if (window.innerWidth > 820) close();
+      const mobileNavigation = window.matchMedia("(max-width: 820px)");
+      mobileNavigation.addEventListener("change", event => {
+        if (!event.matches) close();
       });
+      document.documentElement.classList.add("js");
 
       document.getElementById("year").textContent =
         new Date().getFullYear();
